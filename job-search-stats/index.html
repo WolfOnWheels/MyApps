@@ -10,11 +10,11 @@
 <style>
   :root{
     --bg:#F6F5F1; --panel:#FFFFFF; --line:#E4E1D8; --fg:#1C1B18; --muted:#6B6860;
-    --c0:#3D5BA9; --c1:#2E8C7E; --mute:#C9C5BA; --tipbg:#FFFFFF;
+    --c0:#3D5BA9; --c1:#2E8C7E; --mute:#9E9A8F; --tipbg:#FFFFFF;
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#16171A; --panel:#1F2024; --line:#2E3036; --fg:#ECEAE4; --muted:#9C9A93;
-      --c0:#8EA6EA; --c1:#6CC7B8; --mute:#4A4C52; --tipbg:#26282D; }
+      --c0:#8EA6EA; --c1:#6CC7B8; --mute:#7A7C82; --tipbg:#26282D; }
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -33,12 +33,10 @@
   .chart{position:relative;display:grid;gap:10px}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
   .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-  .row{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;align-items:center;gap:10px}
+  .row{display:grid;grid-template-columns:minmax(90px,28%) 1fr auto;align-items:center;gap:10px}
   .label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .barwrap{position:relative;height:28px}
-  .bar,.sub{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-  .bar{opacity:.3}
-  .bar.solid{opacity:1}
+  .bar{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
   .val{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.5em;text-align:right}
   .val b{font-weight:600}
   .val span{color:var(--muted);font-size:13px}
@@ -63,13 +61,18 @@
   <section class="grid">
     <div class="card">
       <h2>Applications by region</h2>
-      <p class="note">Where the job was based. The solid part of each bar reached at least a first interview.</p>
+      <p class="note">Where the job was based. Darker shades show how many got to a first interview, a second round and the final round.</p>
       <div class="chart" id="region"></div>
     </div>
     <div class="card">
       <h2>Creative director vs brand roles</h2>
-      <p class="note">Track A: creative director roles. Track B: brand roles with marketing scope. The solid part reached at least a first interview.</p>
+      <p class="note">Track A: creative director roles. Track B: brand roles with marketing scope. Darker shades show how many got to a first interview, a second round and the final round.</p>
       <div class="chart" id="track"></div>
+    </div>
+    <div class="card wide">
+      <h2>Great fit vs long shot</h2>
+      <p class="note">Great fit: creative director roles based in Germany or elsewhere in Europe, not the UK. Long shot: any role in the US or UK, plus all brand roles. Not classified: roles with no track or no known location yet. Darker shades show how many got to a first interview, a second round and the final round.</p>
+      <div class="chart" id="fit"></div>
     </div>
     <div class="card wide">
       <h2>How far each application got</h2>
@@ -83,18 +86,28 @@
 
 <script>
 const C0 = 'var(--c0)', C1 = 'var(--c1)', MUTE = 'var(--mute)';
+const STAGES = [
+  {key:'first', label:'First interview', op:0.45},
+  {key:'second', label:'Second round', op:0.7},
+  {key:'final', label:'Final round', op:1}
+];
 const DATA = {
   region: [
-    {label:'Germany', value:17, sub:6},
-    {label:'Europe', value:14, sub:3},
-    {label:'UK', value:4, sub:1},
-    {label:'US', value:8, sub:1},
-    {label:'Unknown', value:3, sub:0}
+    {label:'Germany', value:17, first:6, second:1, final:0},
+    {label:'Europe', value:14, first:3, second:2, final:2},
+    {label:'UK', value:4, first:1, second:0, final:0},
+    {label:'US', value:8, first:1, second:0, final:0},
+    {label:'Unknown', value:3, first:0, second:0, final:0}
   ],
   track: [
-    {label:'Creative (A)', value:19, sub:4, color:C0},
-    {label:'Brand (B)', value:8, sub:1, color:C1},
-    {label:'Not classified', value:19, sub:6, color:MUTE}
+    {label:'Creative (A)', value:34, first:9, second:3, final:2, color:C0},
+    {label:'Brand (B)', value:8, first:1, second:0, final:0, color:C1},
+    {label:'Not classified', value:4, first:1, second:0, final:0, color:MUTE}
+  ],
+  fit: [
+    {label:'Great fit', value:25, first:8, second:3, final:2, color:C0},
+    {label:'Long shot', value:18, first:3, second:0, final:0, color:C1},
+    {label:'Not classified', value:3, first:0, second:0, final:0, color:MUTE}
   ],
   stage: [
     {label:'No response', value:15, color:MUTE},
@@ -109,11 +122,12 @@ function mk(tag, cls){ const e = document.createElement(tag); if (cls) e.classNa
 
 function bars(el, rows, opt){
   const max = Math.max(1, ...rows.map(r => r.value));
-  if (opt.sub){
+  const subs = opt.stages ? STAGES : [];
+  if (subs.length){
     const lg = mk('div','legend');
-    const a = mk('span'); const sa = mk('span','sw'); sa.style.background = opt.legendColor; sa.style.opacity = '.3'; a.append(sa, 'Applications');
-    const b = mk('span'); const sb = mk('span','sw'); sb.style.background = opt.legendColor; b.append(sb, 'Reached an interview');
-    lg.append(a, b); el.append(lg);
+    const a = mk('span'); const sa = mk('span','sw'); sa.style.background = opt.legendColor; sa.style.opacity = '.2'; a.append(sa, 'Applications'); lg.append(a);
+    subs.forEach(s => { const b = mk('span'); const sb = mk('span','sw'); sb.style.background = opt.legendColor; sb.style.opacity = String(s.op); b.append(sb, s.label); lg.append(b); });
+    el.append(lg);
   }
   const tip = mk('div','tip'); tip.hidden = true;
   rows.forEach(r => {
@@ -121,17 +135,20 @@ function bars(el, rows, opt){
     const lab = mk('div','label'); lab.textContent = r.label;
     const wrap = mk('div','barwrap');
     const color = r.color || opt.color;
-    const bar = mk('div', opt.sub ? 'bar' : 'bar solid');
-    bar.style.width = (r.value / max * 100) + '%'; bar.style.background = color; wrap.append(bar);
+    const bar = mk('div','bar');
+    bar.style.width = (r.value / max * 100) + '%'; bar.style.background = color; bar.style.opacity = subs.length ? '.2' : '1';
+    wrap.append(bar);
     const val = mk('div','val'); const n = mk('b'); n.textContent = r.value; val.append(n);
-    if (opt.sub){
-      const s = mk('div','sub'); s.style.width = (r.sub / max * 100) + '%'; s.style.background = color; wrap.append(s);
-      const sv = mk('span'); sv.textContent = ' · ' + r.sub; val.append(sv);
-    }
+    subs.forEach(s => {
+      const sb = mk('div','bar'); sb.style.width = (r[s.key] / max * 100) + '%'; sb.style.background = color; sb.style.opacity = String(s.op); wrap.append(sb);
+      const sv = mk('span'); sv.textContent = ' · ' + r[s.key]; val.append(sv);
+    });
     row.append(lab, wrap, val);
     row.addEventListener('pointermove', e => {
       const box = el.getBoundingClientRect();
-      tip.textContent = r.label + ': ' + r.value + ' applications' + (opt.sub ? ', ' + r.sub + ' reached an interview' : '');
+      tip.textContent = subs.length
+        ? r.label + ': ' + r.value + ' applications, ' + r.first + ' first interview, ' + r.second + ' second round, ' + r.final + ' final round'
+        : r.label + ': ' + r.value + ' applications';
       tip.hidden = false;
       let x = e.clientX - box.left + 12; const w = tip.offsetWidth;
       if (x + w > box.width) x = Math.max(0, e.clientX - box.left - w - 12);
@@ -143,8 +160,9 @@ function bars(el, rows, opt){
   el.append(tip);
 }
 
-bars(document.getElementById('region'), DATA.region, {sub:true, color:C0, legendColor:C0});
-bars(document.getElementById('track'), DATA.track, {sub:true, legendColor:MUTE});
+bars(document.getElementById('region'), DATA.region, {stages:true, color:C0, legendColor:C0});
+bars(document.getElementById('track'), DATA.track, {stages:true, legendColor:MUTE});
+bars(document.getElementById('fit'), DATA.fit, {stages:true, legendColor:MUTE});
 bars(document.getElementById('stage'), DATA.stage, {});
 </script>
 </body>
