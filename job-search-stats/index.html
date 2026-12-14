@@ -40,6 +40,12 @@
   .val{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.5em;text-align:right}
   .val b{font-weight:600}
   .val span{color:var(--muted);font-size:13px}
+  .cols{display:flex;align-items:flex-end;gap:6px}
+  .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch}
+  .colval{text-align:center;font-variant-numeric:tabular-nums;font-weight:600;margin-bottom:4px}
+  .stack{display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden}
+  .seg{width:100%}
+  .collab{text-align:center;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.2;min-height:2.4em}
   .tip{position:absolute;z-index:2;pointer-events:none;background:var(--tipbg);border:1px solid var(--line);box-shadow:0 6px 20px -8px rgba(0,0,0,.25);border-radius:8px;padding:6px 9px;font-size:13px;color:var(--muted);white-space:nowrap}
   .foot{font-size:12px;color:var(--muted)}
   .read{max-width:72ch}
@@ -53,11 +59,11 @@
 <main class="wrap">
   <header>
     <h1>Job applications at a glance</h1>
-    <p class="lede"><b>24%</b> of applications reached at least a first interview.</p>
+    <p class="lede"><b>23%</b> of applications reached at least a first interview.</p>
   </header>
 
   <section class="tiles">
-    <div class="card"><div class="k">Applications</div><div class="num">46</div></div>
+    <div class="card"><div class="k">Applications</div><div class="num">47</div></div>
     <div class="card"><div class="k">Got a reply</div><div class="num">31</div></div>
     <div class="card"><div class="k">Reached an interview</div><div class="num">11</div></div>
     <div class="card"><div class="k">Final presentation</div><div class="num">2</div></div>
@@ -76,12 +82,12 @@
     </div>
     <div class="card wide">
       <h2>Great fit vs long shot</h2>
-      <p class="note">Great fit: creative director roles based in Germany or elsewhere in Europe, not the UK. Long shot: any role in the US or UK, plus all brand roles. Not classified: roles with no track or no known location yet. Darker shades show how many got to a first interview, a second round and the final round.</p>
+      <p class="note">Great fit: creative director roles based in Germany or elsewhere in Europe, not the UK. Long shot: any role in the US or UK, plus all brand roles. Not classified: roles with no track or no known location yet. Applications per month, split by fit. Dates before October come from the CV files, and applications without a date are shown at the end.</p>
       <div class="chart" id="fit"></div>
     </div>
     <div class="card wide">
       <h2>How far each application got</h2>
-      <p class="note">Interview stages count every application that got at least that far, so one that reached a presentation also counts under first and second round. Rejected includes withdrawals before any interview.</p>
+      <p class="note">Interview stages count every application that got at least that far, so one that reached a presentation also counts under first and second round. I withdrew: processes I ended myself, both with a presentation round still ahead.</p>
       <div class="chart" id="stage"></div>
     </div>
     <div class="card wide">
@@ -89,11 +95,11 @@
       <p class="note">A reading as of 11 December 2026.</p>
       <div class="read">
         <ul>
-          <li><b>Fit matters more than volume.</b> Great-fit roles: <b>25</b> applications, <b>8</b> first interviews, <b>3</b> second rounds and <b>2</b> final rounds. Long shots: <b>18</b> applications, <b>3</b> first interviews and <b>0</b> second rounds. Every process that went deep was a great fit.</li>
-          <li><b>The bottleneck comes before the hiring team.</b> Only <b>11</b> of <b>46</b> applications led to a first conversation, and most of those stopped at the recruiter screen, which filters on salary, level and location before anyone judges the work. Past that point it works: <b>3</b> reached a second round and <b>2</b> of them went on to the final round.</li>
-          <li><b>Germany and the rest of Europe behave differently.</b> Germany: <b>17</b> applications, <b>6</b> first interviews, <b>1</b> second round. Elsewhere in Europe: <b>14</b> applications, <b>3</b> first interviews, <b>2</b> final rounds. German processes tend to stop early at the recruiter; the European scale-ups put you in front of decision-makers sooner. With numbers this small, that is a working theory to test.</li>
-          <li><b>Brand roles and the US confirm earlier decisions.</b> Brand roles: <b>8</b> applications, <b>1</b> first interview, <b>0</b> further rounds. US roles: <b>8</b> applications, <b>1</b> first interview. Not being on site is the barrier there, not the profile.</li>
-          <li><b>Some of the silence is still open.</b> <b>15</b> applications have had no reply, but about half of them were sent in November and December.</li>
+          <li><b>Fit matters more than volume.</b> Great-fit roles: <b>25</b> applications, <b>8</b> first interviews, <b>3</b> second rounds and <b>2</b> final rounds. Long shots: <b>19</b> applications, <b>3</b> first interviews and <b>0</b> second rounds. Every process that went deep was a great fit.</li>
+          <li><b>The bottleneck comes before the hiring team.</b> Only <b>11</b> of <b>47</b> applications led to a first conversation, and most of those stopped at the recruiter screen, which filters on salary, level and location before anyone judges the work. Past that point it works: <b>3</b> reached a second round and <b>2</b> of them went on to the final round.</li>
+          <li><b>Germany and the rest of Europe behave differently.</b> Germany: <b>18</b> applications, <b>6</b> first interviews, <b>1</b> second round. Elsewhere in Europe: <b>14</b> applications, <b>3</b> first interviews, <b>2</b> final rounds. German processes tend to stop early at the recruiter; the European scale-ups put you in front of decision-makers sooner. With numbers this small, that is a working theory to test.</li>
+          <li><b>Brand roles and the US confirm earlier decisions.</b> Brand roles: <b>9</b> applications, <b>1</b> first interview, <b>0</b> further rounds. US roles: <b>8</b> applications, <b>1</b> first interview. Not being on site is the barrier there, not the profile.</li>
+          <li><b>Some of the silence is still open.</b> <b>16</b> applications have had no reply, but about half of them were sent in November and December.</li>
         </ul>
         <h3>What to change</h3>
         <ul>
@@ -106,7 +112,7 @@
     </div>
   </section>
 
-  <p class="foot">Snapshot as of 11 December 2026.</p>
+  <p class="foot">Snapshot as of 14 December 2026.</p>
 </main>
 
 <script>
@@ -118,7 +124,7 @@ const STAGES = [
 ];
 const DATA = {
   region: [
-    {label:'Germany', value:17, first:6, second:1, final:0},
+    {label:'Germany', value:18, first:6, second:1, final:0},
     {label:'Europe', value:14, first:3, second:2, final:2},
     {label:'UK', value:4, first:1, second:0, final:0},
     {label:'US', value:8, first:1, second:0, final:0},
@@ -126,17 +132,25 @@ const DATA = {
   ],
   track: [
     {label:'Creative (A)', value:34, first:9, second:3, final:2, color:C0},
-    {label:'Brand (B)', value:8, first:1, second:0, final:0, color:C1},
+    {label:'Brand (B)', value:9, first:1, second:0, final:0, color:C1},
     {label:'Not classified', value:4, first:1, second:0, final:0, color:MUTE}
   ],
-  fit: [
-    {label:'Great fit', value:25, first:8, second:3, final:2, color:C0},
-    {label:'Long shot', value:18, first:3, second:0, final:0, color:C1},
-    {label:'Not classified', value:3, first:0, second:0, final:0, color:MUTE}
+  months: [
+    {label:'Apr', great:1, long:0, other:0},
+    {label:'May', great:0, long:2, other:0},
+    {label:'Jun', great:5, long:0, other:0},
+    {label:'Jul', great:3, long:0, other:0},
+    {label:'Aug', great:2, long:1, other:1},
+    {label:'Sep', great:2, long:2, other:2},
+    {label:'Oct', great:3, long:7, other:0},
+    {label:'Nov', great:4, long:3, other:0},
+    {label:'Dec', great:3, long:2, other:0},
+    {label:'No date', great:2, long:2, other:0}
   ],
   stage: [
-    {label:'No response', value:15, color:MUTE},
-    {label:'Rejected, no interview', value:20, color:MUTE},
+    {label:'No response', value:16, color:MUTE},
+    {label:'Rejected, no interview', value:19, color:MUTE},
+    {label:'I withdrew', value:2, color:C1},
     {label:'First interview', value:11, color:C0},
     {label:'Second round', value:3, color:C0},
     {label:'Presentation', value:2, color:C0}
@@ -144,6 +158,13 @@ const DATA = {
 };
 
 function mk(tag, cls){ const e = document.createElement(tag); if (cls) e.className = cls; return e; }
+function placeTip(el, tip, e){
+  const box = el.getBoundingClientRect();
+  tip.hidden = false;
+  let x = e.clientX - box.left + 12; const w = tip.offsetWidth;
+  if (x + w > box.width) x = Math.max(0, e.clientX - box.left - w - 12);
+  tip.style.left = x + 'px'; tip.style.top = (e.clientY - box.top + 14) + 'px';
+}
 
 function bars(el, rows, opt){
   const max = Math.max(1, ...rows.map(r => r.value));
@@ -170,14 +191,10 @@ function bars(el, rows, opt){
     });
     row.append(lab, wrap, val);
     row.addEventListener('pointermove', e => {
-      const box = el.getBoundingClientRect();
       tip.textContent = subs.length
         ? r.label + ': ' + r.value + ' applications, ' + r.first + ' first interview, ' + r.second + ' second round, ' + r.final + ' final round'
         : r.label + ': ' + r.value + ' applications';
-      tip.hidden = false;
-      let x = e.clientX - box.left + 12; const w = tip.offsetWidth;
-      if (x + w > box.width) x = Math.max(0, e.clientX - box.left - w - 12);
-      tip.style.left = x + 'px'; tip.style.top = (e.clientY - box.top + 14) + 'px';
+      placeTip(el, tip, e);
     });
     row.addEventListener('pointerleave', () => { tip.hidden = true; });
     el.append(row);
@@ -185,9 +202,43 @@ function bars(el, rows, opt){
   el.append(tip);
 }
 
+function stacks(el, rows){
+  const parts = [
+    {key:'great', label:'Great fit', color:C0},
+    {key:'long', label:'Long shot', color:C1},
+    {key:'other', label:'Not classified', color:MUTE}
+  ];
+  const lg = mk('div','legend');
+  parts.forEach(p => { const s = mk('span'); const sw = mk('span','sw'); sw.style.background = p.color; s.append(sw, p.label); lg.append(s); });
+  el.append(lg);
+  const totals = rows.map(r => r.great + r.long + r.other);
+  const max = Math.max(1, ...totals);
+  const cols = mk('div','cols');
+  const tip = mk('div','tip'); tip.hidden = true;
+  rows.forEach((r, i) => {
+    const total = totals[i];
+    const col = mk('div','col');
+    const val = mk('div','colval'); val.textContent = total;
+    const stack = mk('div','stack'); stack.style.height = (total / max * 160) + 'px';
+    parts.forEach(p => {
+      if (!r[p.key]) return;
+      const seg = mk('div','seg'); seg.style.height = (r[p.key] / total * 100) + '%'; seg.style.background = p.color; stack.append(seg);
+    });
+    const lab = mk('div','collab'); lab.textContent = r.label;
+    col.append(val, stack, lab);
+    col.addEventListener('pointermove', e => {
+      tip.textContent = r.label + ': ' + r.great + ' great fit, ' + r.long + ' long shot' + (r.other ? ', ' + r.other + ' not classified' : '');
+      placeTip(el, tip, e);
+    });
+    col.addEventListener('pointerleave', () => { tip.hidden = true; });
+    cols.append(col);
+  });
+  el.append(cols, tip);
+}
+
 bars(document.getElementById('region'), DATA.region, {stages:true, color:C0, legendColor:C0});
 bars(document.getElementById('track'), DATA.track, {stages:true, legendColor:MUTE});
-bars(document.getElementById('fit'), DATA.fit, {stages:true, legendColor:MUTE});
+stacks(document.getElementById('fit'), DATA.months);
 bars(document.getElementById('stage'), DATA.stage, {});
 </script>
 </body>
